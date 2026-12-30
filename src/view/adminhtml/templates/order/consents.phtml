@@ -1,0 +1,43 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+use Infrangible\CheckoutAgreement\Block\Adminhtml\Order\Consents;
+use Magento\Framework\Escaper;
+
+/**
+ * @var Consents $block
+ * @var Escaper $escaper
+ */
+
+$consents = $block->getConsents();
+?>
+<?php if ($consents !== []): ?>
+    <section class="admin__page-section">
+        <div class="admin__page-section-title">
+            <span class="title"><?= $escaper->escapeHtml(__('Checkout Agreements')) ?></span>
+        </div>
+        <table class="admin__table-secondary">
+            <?php foreach ($consents as $consent): ?>
+                <tr>
+                    <th scope="row"><?= $escaper->escapeHtml($consent[ 'name' ]) ?></th>
+                    <td>
+                        <strong>
+                            <?= $escaper->escapeHtml($consent[ 'isAgreed' ] ? __('Agreed') : __('Not agreed')) ?>
+                        </strong>
+                        <details>
+                            <summary><?= $escaper->escapeHtml($consent[ 'checkboxText' ]) ?></summary>
+                            <p><?= /* @noEscape */ nl2br($escaper->escapeHtml($consent[ 'content' ])) ?></p>
+                        </details>
+                    </td>
+                </tr>
+            <?php endforeach ?>
+        </table>
+    </section>
+<?php endif ?>

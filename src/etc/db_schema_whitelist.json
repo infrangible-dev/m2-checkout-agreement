@@ -1,0 +1,48 @@
+{
+    "infrangible_checkoutagreement_quote": {
+        "column": {
+            "quote_id": true,
+            "agreement_ids": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "INFRANGIBLE_CHECKOUTAGREEMENT_QUOTE_QUOTE_ID_QUOTE_ENTITY_ID": true
+        }
+    },
+    "infrangible_checkoutagreement_text": {
+        "column": {
+            "text_id": true,
+            "hash": true,
+            "checkbox_text": true,
+            "content": true,
+            "is_html": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "INFRANGIBLE_CHECKOUTAGREEMENT_TEXT_HASH": true
+        }
+    },
+    "infrangible_checkoutagreement_consent": {
+        "column": {
+            "consent_id": true,
+            "created_at": true,
+            "order_id": true,
+            "order_number": true,
+            "store_id": true,
+            "email": true,
+            "agreement_id": true,
+            "name": true,
+            "is_agreed": true,
+            "text_id": true
+        },
+        "index": {
+            "INFRANGIBLE_CHECKOUTAGREEMENT_CONSENT_EMAIL": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "INFRANGIBLE_CHECKOUTAGREEMENT_CONSENT_ORDER_ID_AGREEMENT_ID": true,
+            "INFRANGIBLE_CHKTAGRT_CONSENT_ORDER_ID_SALES_ORDER_ENTT_ID": true,
+            "FK_ACE24A03D54B2A7DC83071AB6135339A": true
+        }
+    }
+}

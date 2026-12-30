@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="controller_action_predispatch_multishipping_checkout_overviewpost">
+        <observer name="infrangible_checkoutagreement" instance="Infrangible\CheckoutAgreement\Observer\AgreementsPosted"/>
+    </event>
+    <event name="controller_action_predispatch_paypal_express_placeorder">
+        <observer name="infrangible_checkoutagreement" instance="Infrangible\CheckoutAgreement\Observer\AgreementsPosted"/>
+    </event>
+    <event name="controller_action_predispatch_paypal_payflowexpress_placeorder">
+        <observer name="infrangible_checkoutagreement" instance="Infrangible\CheckoutAgreement\Observer\AgreementsPosted"/>
+    </event>
+</config>
