@@ -41,7 +41,11 @@ The list needs the permission "Checkout Agreements". On the page of an order, ev
 - The module has its own template of the checkboxes. A theme with its own version of
   `Magento_CheckoutAgreements/checkout/checkout-agreements.html` has to replace
   `Infrangible_CheckoutAgreement/checkout/checkout-agreements.html` instead.
-- The checkout of Hyvä is not supported.
+
+## Hyvä
+
+Works in shops with a Hyvä theme that use the checkout of Magento, which Hyvä provides as
+[Luma checkout](https://github.com/hyva-themes/magento2-luma-checkout). Hyvä Checkout is not supported.
 
 ## Requirements
 
